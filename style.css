@@ -1,0 +1,704 @@
+/* =====================
+   GLOBAL STYLES
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f5f7fb;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+section {
+  padding: 80px 10%;
+}
+/* =========================
+   HERO SECTION
+========================= */
+#hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  /* Developer coding background */
+  background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+  background-size: cover;
+  background-position: center;
+  animation: bgZoom 20s ease-in-out infinite;
+}
+
+/* Smooth background animation */
+@keyframes bgZoom {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Dark luxury overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.55)
+  );
+  z-index: 1;
+}
+
+/* =========================
+   HERO CONTAINER
+========================= */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 10%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+.hero-content {
+  max-width: 520px;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+.hero-content h1 {
+  font-size: 3.4rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+/* =========================
+   HERO IMAGE (PROFILE)
+========================= */
+.hero-image img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 4px solid rgba(255,255,255,0.6);
+  box-shadow: 0 0 40px rgba(0,198,255,0.7);
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+/* =========================
+   GLOW BUTTONS
+========================= */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 18px;
+}
+
+.btn-glow,
+.btn-glow-outline {
+  padding: 14px 34px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: all 0.4s ease;
+}
+
+/* Filled glow */
+.btn-glow {
+  background: #00c6ff;
+  color: #000;
+  box-shadow: 0 0 15px #00c6ff, 0 0 40px rgba(0,198,255,0.7);
+}
+
+.btn-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #00c6ff, 0 0 60px rgba(0,198,255,1);
+}
+
+/* Outline glow */
+.btn-glow-outline {
+  color: #00c6ff;
+  border: 2px solid #00c6ff;
+  box-shadow: 0 0 15px rgba(0,198,255,0.6);
+}
+
+.btn-glow-outline:hover {
+  background: #00c6ff;
+  color: #000;
+  box-shadow: 0 0 30px #00c6ff, 0 0 70px rgba(0,198,255,1);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatImage {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    justify-content: center;
+    gap: 35px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-image img {
+    width: 200px;
+    height: 200px;
+  }
+}
+/* =====================
+   ABOUT
+===================== */
+#about p {
+  max-width: 700px;
+  font-size: 1.05rem;
+}
+
+/* =====================
+   SKILL PROGRESS BARS
+===================== */
+.skill {
+  margin-bottom: 25px;
+}
+
+.skill span {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.progress {
+  width: 100%;
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border-radius: 30px;
+  transition: width 1.5s ease;
+}
+
+/* =====================
+   PROJECTS GRID (LUXURY)
+===================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.08);
+}
+
+.project-content {
+  padding: 20px;
+}
+
+.project-content h3 {
+  margin-bottom: 10px;
+}
+
+.project-content p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.project-links {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.project-links a {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #00c6ff;
+  color: #000;
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.project-links a:hover {
+  background: #0f2027;
+  color: #fff;
+}
+
+/* Card Hover Lift */
+.project-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+}
+
+/* =====================
+   SERVICES
+===================== */
+#services ul {
+  list-style: none;
+}
+
+#services li {
+  background: #fff;
+  margin-bottom: 12px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#services li:hover {
+  background: #00c6ff;
+  transform: translateX(10px);
+}
+/* =========================
+   CONTACT SECTION
+========================= */
+#contact {
+  position: relative;
+  padding: 100px 10%;
+  background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.6)
+  );
+  z-index: 1;
+}
+
+/* Container */
+.contact-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  color: #fff;
+}
+
+/* =========================
+   CONTACT INFO
+========================= */
+.contact-info {
+  flex: 1;
+  animation: fadeLeft 1.4s ease forwards;
+}
+
+.contact-info h2 {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.contact-info ul {
+  list-style: none;
+}
+
+.contact-info li {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+/* =========================
+   CONTACT FORM (GLASS)
+========================= */
+.contact-form {
+  flex: 1;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  padding: 40px;
+  border-radius: 20px;
+  animation: fadeRight 1.4s ease forwards;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.contact-form h3 {
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+/* Inputs */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255,255,255,0.75);
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 130px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.contact-form button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .contact-container {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form {
+    width: 100%;
+  }
+
+  .contact-info h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* =========================
+   LUXURY FOOTER
+========================= */
+.lux-footer {
+  position: relative;
+  padding: 70px 10% 30px;
+  background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Overlay */
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0,0,0,0.9),
+    rgba(0,0,0,0.7)
+  );
+  z-index: 1;
+}
+
+/* Content */
+.footer-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+
+/* Brand */
+.footer-brand h2 {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+.footer-brand p {
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* =========================
+   SOCIAL ICONS
+========================= */
+.footer-socials {
+  margin: 35px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-socials a {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+/* Individual Glow Colors */
+.whatsapp:hover { box-shadow: 0 0 25px #25D366; }
+.instagram:hover { box-shadow: 0 0 25px #E1306C; }
+.linkedin:hover { box-shadow: 0 0 25px #0A66C2; }
+.facebook:hover { box-shadow: 0 0 25px #1877F2; }
+.youtube:hover { box-shadow: 0 0 25px #FF0000; }
+
+.footer-socials a:hover {
+  transform: translateY(-8px) scale(1.1);
+}
+
+/* Floating Animation */
+@keyframes floatIcon {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+.footer-bottom {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+  .footer-socials {
+    flex-wrap: wrap;
+  }
+
+  .footer-brand h2 {
+    font-size: 1.9rem;
+  }
+}
+/* =========================
+   SCROLL REVEAL EFFECT
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   FORM MESSAGE
+========================= */
+.form-message {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+  animation: fadeIn 0.6s ease;
+}
+
+.form-message.success {
+  background: rgba(0,255,120,0.15);
+  color: #00ff9c;
+}
+
+.form-message.error {
+  background: rgba(255,0,0,0.15);
+  color: #ff6b6b;
+}
+
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
+.back-to-top {
+  position: fixed;
+  bottom: 35px;
+  right: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00f5ff, #00ff9c);
+  border: none;
+  font-size: 1.2rem;
+  color: #000;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 25px rgba(0,255,200,0.6);
+  z-index: 999;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* =========================
+   FADE IN
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 100px;
+  right: 35px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  box-shadow: 0 0 30px rgba(37,211,102,0.7);
+  animation: pulse 2s infinite;
+  z-index: 999;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 rgba(37,211,102,0.6); }
+  70% { box-shadow: 0 0 30px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 rgba(37,211,102,0); }
+}
+:root {
+  --bg: #0b0f14;
+  --text: #ffffff;
+}
+
+.light-mode {
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.4s ease;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: inherit;
+}
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.loader {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #333;
+  border-top: 4px solid #00ff9c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
